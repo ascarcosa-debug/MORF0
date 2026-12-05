@@ -1,0 +1,45 @@
+# Morf v23.1 · archivos para GitHub
+
+Esta carpeta es plana (sin subcarpetas) a propósito: se sube completa desde la tablet.
+
+## Subirla y probarla
+
+1. En github.com crea un repositorio público (por ejemplo `morf-prueba`). El plan gratuito solo publica Pages desde repositorios públicos.
+2. Add file, Upload files. Elige todos los archivos de esta carpeta, incluidos los tres `.png`, menos `proteger-app.html` y este `LEEME-GITHUB.md`, y confirma (Commit).
+3. Settings, Pages: Source "Deploy from a branch", rama `main`, carpeta `/ (root)`. Guarda y espera uno o dos minutos.
+4. Abre `https://TU-USUARIO.github.io/morf-prueba/` en Chrome. Menú de Chrome, "Instalar app" o "Añadir a pantalla de inicio".
+
+## Si no te ofrece instalarla
+
+Revisa en este orden:
+
+1. Abre en Chrome (no en Samsung Internet ni dentro de otra app) la dirección `https://TU-USUARIO.github.io/morf-prueba/manifest.webmanifest`. Debe mostrar texto que empieza con `{`. Si dice 404, ese archivo no se subió o quedó dentro de una subcarpeta: todos los archivos deben estar en la raíz del repositorio, sin subir el `.zip` ni la carpeta.
+2. Usa la dirección de Pages (`...github.io/...`), no la de `github.com`.
+3. Abre el menú de Chrome (los tres puntos). Debe aparecer "Instalar app". Si solo ves "Añadir a pantalla de inicio", pulsa esa opción: se crea el acceso, y en Chrome reciente se instala igual.
+4. Si cifraste el `index.html` con la herramienta de contraseña, usa la versión de este paquete (`proteger-app.html`). La anterior no incluía el enlace al manifiesto y por eso Chrome no ofrecía instalarla.
+5. Si ya instalaste antes otra app de tu mismo `github.io`, desinstálala y recarga con la página abierta unos segundos.
+6. Tras subir una versión nueva, cierra la app por completo y ábrela dos veces: la primera descarga la actualización.
+
+## Qué probar en la tablet
+
+- Al abrir sale el aviso de seguridad, cada vez.
+- Reproductor: abre un video, ponlo en pantalla grande y deja activo "Efectos sobre el video". Los efectos deben reaccionar al sonido.
+- Mapeo: en cada superficie prueba el selector Color y el botón "+ efecto".
+- Ajustes, "Tamaño de letra, botones y opacidad": mueve "Botones Oramics" y "Botones mapeo".
+- Ajustes, "Calidad visual y rendimiento": un solo menú.
+- Control maestro: agrega `?maestro` al final de la dirección (o toca 7 veces seguidas la línea de versión en "Sin conexión y actualizaciones"). Registra tu contraseña y genera un código. Pruébalo en Ajustes, "Licencia y códigos".
+- Sin conexión: cierra, apaga los datos y vuelve a abrir.
+
+## Portada (para después)
+
+Sube las imágenes a esta misma carpeta y escribe sus nombres en `portada.json`, por ejemplo `{"imagenes":["portada1.jpg","portada2.png"],"segundos":4}`. Hasta 8 imágenes; un toque pasa a la siguiente. Con la lista vacía la portada se omite.
+
+## Si quieres protegerla con contraseña
+
+Abre `proteger-app.html` (viene en esta carpeta; no la subas al repositorio) en tu dispositivo, elige el `index.html` de esta carpeta, escribe la contraseña y sube el `index.html` cifrado en su lugar. Los demás archivos quedan igual. Probé que la versión cifrada abre bien.
+
+## Ojo
+
+- En un repositorio público cualquiera puede leer el código. Para probar basta; antes de publicar de verdad conviene un alojamiento con repositorio privado.
+- Los datos de todos tus proyectos en `usuario.github.io` comparten el mismo almacenamiento del navegador. Morf solo toca sus propias claves.
+- No subas tu respaldo de la clave maestra ni el archivo original sin cifrar si usas la protección.
