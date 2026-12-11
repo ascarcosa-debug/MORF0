@@ -1,4 +1,4 @@
-# Morf v23.1 · archivos para GitHub
+# Morf v24 · archivos para GitHub
 
 Esta carpeta es plana (sin subcarpetas) a propósito: se sube completa desde la tablet.
 
@@ -21,6 +21,15 @@ Revisa en este orden:
 6. Tras subir una versión nueva, cierra la app por completo y ábrela dos veces: la primera descarga la actualización.
 
 ## Qué probar en la tablet
+
+**Novedades de la v24:**
+
+- Deja la calidad al máximo y úsala un buen rato: no debe cambiar sola. Si va lenta, sale un aviso. En Ajustes, Calidad visual y rendimiento, el registro muestra los últimos avisos y cambios de efecto.
+- La pantalla no debe apagarse sola mientras usas Morf.
+- Con un video en pantalla completa aparece abajo una barra: Efectos y dos flechas.
+- Con la ventana flotante de efectos, usa anterior y siguiente para cambiar el efecto.
+- Mapeo: "Unir con", "+ punto" y "− punto".
+
 
 - Al abrir sale el aviso de seguridad, cada vez.
 - Reproductor: abre un video, ponlo en pantalla grande y deja activo "Efectos sobre el video". Los efectos deben reaccionar al sonido.
