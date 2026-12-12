@@ -1,4 +1,4 @@
-# Morf v25 · archivos para GitHub
+# Morf v25.1 · archivos para GitHub
 
 Esta carpeta es plana (sin subcarpetas) a propósito: se sube completa desde la tablet.
 
@@ -22,10 +22,12 @@ Revisa en este orden:
 
 ## Qué probar en la tablet
 
+**Novedades de la v25.1:** Mapeo y Oramics ya no se mueven; pasan al fondo (ver abajo).
+
 **Novedades de la v25:**
 
 - Video en pantalla completa: abre menús (Efectos, Color, Ajustes…) sin que el video se cierre. "Salir del video" en la barra de abajo vuelve a los efectos.
-- Mapeo y Oramics se quedan abiertos al abrir otros menús; el menú nuevo aparece al otro lado. Cambia los parámetros de los efectos mientras mapeas.
+- Mapeo y Oramics se quedan abiertos y en su lugar al abrir otros menús: pasan al fondo para que el menú nuevo se vea completo, y los traes al frente tocando su parte visible. Cambia los parámetros de los efectos mientras mapeas.
 - Con el mapeo activo, las flechas de la barra del video y los botones anterior y siguiente de la ventana flotante cambian el efecto de la superficie activa.
 - Oramics: escalas y notas, octavas, "A la inversa", "Ida y vuelta" y control MIDI (teclas y perillas).
 - Sal de la app con la ventana flotante abierta y con música de Morf: la calidad y la fluidez no deben bajar.

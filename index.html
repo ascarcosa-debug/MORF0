@@ -138,6 +138,8 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
 #onrow select,#omrow select{max-width:12em}
 #ora.pn.r:not(.big):not(.free){height:calc(72vh - var(--top) - var(--bs) - 4px)!important;max-height:calc(72vh - var(--top) - var(--bs) - 4px)!important}
 #ora #oc{min-height:170px;flex:1}
+.pn.bk{z-index:30!important}
+.pn.fr{z-index:36}
 </style>
 </head>
 <body>
@@ -339,7 +341,7 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
 <p><b>Color y varios efectos:</b> cada superficie tiene su selector de Color (una paleta, o el color propio del efecto) y el botón "+ efecto", que suma hasta tres efectos más a la misma forma, cada uno con su color y su mezcla (Pantalla, Sumar o Encima).</p>
 <p><b>Unir superficies:</b> en "Unir con" eliges otra superficie y las dos se dibujan como una sola, con un efecto continuo que las cruza (se usan los efectos de la primera de la lista). Con "Ninguna" vuelven a separarse.</p>
 <p><b>Más puntos, nuevas formas:</b> "+ punto" agrega un punto en medio del lado más largo (hasta 16) y "− punto" quita el último (mínimo 3). Con más de cuatro puntos o al cambiar un cuadrilátero o un triángulo, la forma pasa a polígono: el efecto se ajusta al rectángulo que la contiene en vez de deformarse con la perspectiva.</p>
-<p><b>Mientras mapeas:</b> el panel de Mapeo se queda abierto cuando abres otro menú (Efectos, Color, Generador…): el menú nuevo se coloca al otro lado de la pantalla y puedes cambiar las velocidades, la intensidad y demás parámetros de los efectos que usan tus superficies. Al tocar una superficie en la lista, Efectos pasa a editar el efecto de esa superficie. En pantalla completa o en la ventana flotante, las flechas cambian el efecto de la superficie activa; con varias superficies, el botón con su nombre cambia cuál es la activa (solo en pantalla completa).</p>
+<p><b>Mientras mapeas:</b> el panel de Mapeo se queda abierto y en su lugar cuando abres otro menú (Efectos, Color, Generador…): pasa al fondo para que el menú nuevo se vea completo encima, y lo traes al frente tocándolo. Así puedes cambiar las velocidades, la intensidad y demás parámetros de los efectos que usan tus superficies. Al tocar una superficie en la lista, Efectos pasa a editar el efecto de esa superficie. En pantalla completa o en la ventana flotante, las flechas cambian el efecto de la superficie activa; con varias superficies, el botón con su nombre cambia cuál es la activa (solo en pantalla completa).</p>
 
 <h3>6. Generador de frecuencias</h3>
 <p><b>Básico:</b> genera un tono puro entre 20 y 2000 Hz. Con "La frecuencia modifica" eliges qué cambia en los efectos (color, velocidad, intensidad, simetrías, tamaño o centro). Con el volumen en 0 los efectos siguen la frecuencia aunque no se oiga.</p>
@@ -351,6 +353,7 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
 <p><b>Notas y afinación:</b> con "Libre" el tono es continuo; con una escala (cromática, mayor, menor, pentatónicas o blues) cada punto se ajusta a la nota más cercana de esa escala, y "raíz" es la nota de la que parte. Las líneas del lienzo marcan las octavas con su nombre. La afinación usa el La4 del afinador (440 Hz por defecto). "Rango" define cuántas octavas abarca la tira de Tono.</p>
 <p><b>Octavas y dirección:</b> "Oct −" y "Oct +" suben o bajan todo el sonido una octava (de −4 a +4). "A la inversa" recorre el dibujo de derecha a izquierda; "Ida y vuelta" lo recorre hacia adelante y luego hacia atrás. El WAV exportado respeta estos ajustes.</p>
 <p><b>MIDI:</b> con el botón MIDI eliges qué hacen las teclas: "transponen" (la última tecla fija la transposición respecto al Do central, que no cambia nada) o "tocan" (el sonido empieza al pulsar una tecla y se detiene al soltarla). Para cambiar octavas desde el controlador, pulsa "Oct −", "Oct +", "Perilla de octava" o "Perilla de raíz" y luego mueve el control que quieras asignar. Las perillas dan las octavas de −3 a +3 y las 12 notas de la raíz. En la mayoría de los teclados, los botones de octava del propio controlador desplazan los números de nota que envía, así que también cambian la transposición; con el MiniLab 3 conviene comprobarlo.</p>
+<p><b>Oramics y los demás menús:</b> Oramics se queda abierto y en su lugar cuando abres otro menú. Pasa al fondo para que el menú nuevo se vea completo y lo traes al frente tocándolo. Así puedes cambiar un efecto o un color mientras tocas.</p>
 
 <h3>8. Afinador</h3>
 <p><b>Automático:</b> reconoce qué cuerdas suenan y cuántos cents están alejadas de su nota; si eliges "Cromático" muestra las notas que oye. <b>Manual:</b> eliges la cuerda y la aguja marca contra esa cuerda (el número muestra la diferencia real, aunque la aguja se detenga en ±50). Hay guitarra de 6 y 7 cuerdas, guitarra en Re bajo, bajo de 4 y 5 cuerdas, ukulele, violín o mandolina, viola y chelo. La nota se afirma como afinada después de mantenerse unos instantes dentro de ±5 cents, para que la aguja no parpadee. "Oír cuerda" reproduce su nota de referencia. Es una detección aproximada: con acordes muy cargados puede confundir armónicos.</p>
@@ -1241,7 +1244,7 @@ $('#mhide').onclick=()=>mpn.hidden=true;
 $('#mopen').onclick=()=>{$('#sheet').hidden=true;$('#menu').setAttribute('aria-pressed',false);$('#ora').hidden=true;mpn.hidden=false;if(!MAP.on)$('#mpon').click()};
 
 /* Sin conexión y actualizaciones */
-const APP_VERSION='Morf v25 · 2026-12-11';let OFFREADY=false;
+const APP_VERSION='Morf v25.1 · 2026-12-11';let OFFREADY=false;
 function offSet(t){$('#offst').textContent=t}
 function offTxt(){return 'Versión '+APP_VERSION+' · '+(navigator.onLine?'en línea':'sin conexión')+(OFFREADY?' · modo sin conexión listo ✔':'')}
 async function offInit(){
@@ -1285,14 +1288,15 @@ const ovl=(a,b)=>{const r=a.getBoundingClientRect(),s=b.getBoundingClientRect();
 const isFree=e=>e.classList.contains('free');
 function syncBtns(){Object.keys(PN).forEach(b=>$('#'+b).setAttribute('aria-pressed',!pe(b).hidden))}
 const PERS=e=>e.id==='ora'||e.id==='map';
+function zPers(){const all=Object.keys(PN).map(pe).filter(e=>!e.hidden),otros=all.filter(e=>!PERS(e));all.filter(PERS).forEach(e=>e.classList.toggle('bk',!e.classList.contains('fr')&&otros.some(o=>ovl(e,o))))}
 function unrel(el){if(el.classList.contains('rel')){el.classList.remove('rel');el.style.left='';el.style.right=''}}
 function relocate(el){const r=el.getBoundingClientRect();el.classList.add('rel');el.style.left=Math.max(12,innerWidth-r.width-12)+'px';el.style.right='auto'}
 function closeOverlaps(b){const el=pe(b);if(isFree(el))return;Object.keys(PN).forEach(o=>{const e2=pe(o);if(o!==b&&!e2.hidden&&!isFree(e2)&&!PERS(e2)&&ovl(el,e2)){e2.hidden=true;unrel(e2)}})}
-function openPn(b,on){const el=pe(b);if(on===undefined)on=el.hidden;if(!on){el.hidden=true;unrel(el);syncBtns();return}
+function openPn(b,on){const el=pe(b);if(on===undefined)on=el.hidden;if(!on){el.hidden=true;unrel(el);syncBtns();zPers();return}
  if(GR.includes(b))GR.forEach(o=>{const e2=pe(o);if(o!==b&&!isFree(e2)&&!PERS(e2)){e2.hidden=true;unrel(e2)}});
  el.hidden=false;unrel(el);
- if(!isFree(el)&&!el.classList.contains('big')&&Object.keys(PN).map(pe).some(e2=>e2!==el&&!e2.hidden&&(PERS(e2)||isFree(e2))&&ovl(el,e2)))relocate(el);
- closeOverlaps(b);if(b==='b1'||b==='b6')fillPalSel();if(b==='b4')oraDraw();syncBtns()}
+ {const PS=Object.keys(PN).map(pe).filter(PERS);PS.forEach(e2=>e2.classList.remove('fr'));if(PERS(el))el.classList.add('fr')}
+ closeOverlaps(b);if(b==='b1'||b==='b6')fillPalSel();if(b==='b4')oraDraw();syncBtns();zPers()}
 Object.keys(PN).forEach(b=>$('#'+b).onclick=()=>openPn(b));
 document.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>openPn(x.dataset.x,false));
 [['ofull','b4'],['mfull','b2']].forEach(([id,b])=>$('#'+id).addEventListener('click',()=>{closeOverlaps(b);syncBtns()}));
@@ -1840,6 +1844,10 @@ const MORF=(()=>{
  const bgOff=()=>{if(BGW){try{BGW.terminate()}catch(e){}BGW=null}};
  const bgRev=()=>{if(document.hidden&&(PIP||ORA))bgOn();else bgOff()};
  document.addEventListener('visibilitychange',bgRev);setInterval(bgRev,1000);
+
+ /* ===== v25.1: Mapeo y Oramics se quedan en su lugar y pasan al fondo ===== */
+ ['ora','map'].forEach(id=>$('#'+id).addEventListener('pointerdown',()=>{['ora','map'].forEach(o=>$('#'+o).classList.remove('fr'));$('#'+id).classList.add('fr');zPers()},true));
+ setInterval(zPers,400);
  return{SAFE,showAck,datos,acceso:()=>estadoLic().acceso,licencia:getLic,verificar:verCodigo,wake:()=>!!WL,bg:()=>!!BGW}})();
 </script>
 </body>
