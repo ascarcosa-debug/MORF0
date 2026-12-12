@@ -381,10 +381,11 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
 </ol>
 
 <h3>11. Biblioteca y ventanas</h3>
-<p><b>Biblioteca (Ajustes):</b> guarda "escenas" (efectos, capas, colores, fondo y mapeo) y puede vincularlas a una canción. Carga el archivo de audio, ponle nombre a la escena y guarda con "Vincular la canción cargada" activo. Si más tarde cargas el mismo archivo, la app lo reconoce y aplica su escena. También intenta reconocerla por el sonido comparando su huella de acordes; es aproximado y solo reconoce canciones que ya archivaste. No identifica canciones desconocidas como lo hace un servicio en internet.</p>
+<p><b>Biblioteca (Ajustes):</b> guarda "escenas" (efectos, capas, colores, fondo y mapeo) y puede vincularlas a una canción. Carga el archivo de audio, ponle nombre a la escena y guarda con "Vincular la canción cargada" activo. Si más tarde cargas el mismo archivo, la app lo reconoce y, si "Nada cambia solo" está apagado, aplica su escena; con "Nada cambia solo" activado solo te avisa y tú la cargas desde la Biblioteca. También intenta reconocerla por el sonido comparando su huella de acordes; es aproximado y solo reconoce canciones que ya archivaste. No identifica canciones desconocidas como lo hace un servicio en internet.</p>
 <p><b>Mover y cambiar el tamaño:</b> el generador, Oramics y el mapeo se pueden arrastrar por la barra de título a cualquier parte de la pantalla y ajustar con la esquina inferior derecha. "Fijar" los devuelve a su lugar. La vista pequeña se mueve con un dedo y se agranda o se encoge pellizcando con dos dedos; el tamaño se recuerda.</p>
 <p><b>Efectos en la ventana flotante:</b> en la ventana flotante de efectos, los botones anterior y siguiente (los mismos de las notificaciones de audio) cambian el efecto sin volver a la pantalla completa. Android decide qué botones muestra la ventana; en algunos equipos solo aparecen pausa y los dos de pista. Si la ventana muestra el video, esos botones cambian de pista.</p>
 <p><b>Segundo plano:</b> al salir de Morf con la ventana flotante de efectos abierta, la app sigue dibujando con la misma calidad: no baja la resolución ni la fluidez por su cuenta, y mide el rendimiento solo cuando la ves. Para que Chrome no frene a la app oculta, Morf usa un temporizador propio en segundo plano; también lo usa Oramics cuando suena y sales de la app. Con música de Morf (el reproductor) Chrome además la trata como una app que está sonando y no la frena. Si el sistema cierra la ventana flotante o Chrome, no hay forma de evitarlo desde la web. Dejar la tablet conectada ayuda.</p>
+<p><b>Al pasar de ventana flotante a pantalla completa:</b> los efectos no deben cambiar. Si uno cambia sin que toques nada en esos segundos, Morf lo regresa y te avisa; además ignora los botones de pista que lleguen justo en el cambio. El registro de Ajustes (Calidad visual y rendimiento) anota cuándo se abrió y cerró la ventana, qué botones llegaron y si se cargó una escena guardada.</p>
 <p><b>Video en pantalla completa:</b> abajo aparece una barra con "Efectos" (los suma o los quita sobre el video) y dos flechas para cambiar de efecto. La opacidad se ajusta en el reproductor. "Salir del video" deja el video y vuelve a mostrar los efectos en pantalla completa.</p>
 <p><b>Menús con el video en pantalla completa:</b> los menús se abren encima del video sin detenerlo. Si cierras el reproductor, el video sigue a pantalla completa hasta que pulses "Salir del video" o lo cambies en el reproductor (Vista).</p>
 <h3>12. Batería y rendimiento</h3>
@@ -392,7 +393,7 @@ body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;vi
 <li><b>Ventana flotante y batería:</b> con la ventana flotante abierta y la app oculta, el consumo y el calor son los mismos que con la app a la vista, porque la calidad no baja.</li>
 <li><b>Pantalla siempre encendida:</b> viene activada y evita que la pantalla se apague mientras usas Morf (Ajustes &gt; Calidad visual y rendimiento). Si apagas tú la pantalla, la app deja de dibujar. La ventana flotante no puede mantener la pantalla encendida desde el navegador.</li>
 <li><b>Solo audio</b> (en el reproductor) pausa los visuales aunque la pantalla esté encendida. Es lo que más batería ahorra.</li>
-<li><b>Nada cambia solo:</b> viene activado. La app no baja la calidad, no cambia de efecto, no quita el brillo ni baja a 30 fotogramas por su cuenta: solo te avisa (por ejemplo, si va lenta o si detecta otro género) y anota los avisos recientes en Ajustes &gt; Calidad visual y rendimiento. Si lo apagas, vuelven el ahorro automático (30 fotogramas tras tres segundos sin sonido) y la calidad automática.</li>
+<li><b>Nada cambia solo:</b> viene activado. La app no baja la calidad, no cambia de efecto, no quita el brillo ni baja a 30 fotogramas por su cuenta: solo te avisa (por ejemplo, si va lenta, si detecta otro género o si reconoce una canción que tiene escena guardada) y anota los avisos recientes en Ajustes &gt; Calidad visual y rendimiento. Si lo apagas, vuelven el ahorro automático (30 fotogramas tras tres segundos sin sonido) y la calidad automática.</li>
 <li><b>Qué se ve en cada pantalla:</b> en el reproductor eliges qué muestra la pantalla grande y qué muestra la ventana flotante, efectos o video. "Intercambiar" los alterna. Solo una de las dos puede mostrar el video, y si el archivo es solo audio las dos muestran efectos.</li>
 <li><b>Audífonos:</b> los botones de tus audífonos, con cable o Bluetooth, controlan el reproductor (pausa, siguiente y anterior). El volumen es el del sistema. La pantalla de bloqueo muestra título y carátula; si el mp3 no trae carátula, usa una imagen de los visuales.</li>
 <li>El <b>reproductor</b> tiene su propio botón (círculo con una nota). Con la pantalla apagada sigue sonando y lo controlas desde la pantalla de bloqueo. Si activas "Reproductor predeterminado", la app abre directo en él.</li>
@@ -946,7 +947,8 @@ let LOCK=(()=>{try{return localStorage.getItem('morf.lock')!=='0'}catch(e){retur
 function logAv(t){const d=new Date();AVLOG.unshift(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' '+t);AVLOG.length=Math.min(AVLOG.length,10);const e=document.getElementById('avlog');if(e)e.textContent=AVLOG.length?'Registro: '+AVLOG.join(' · '):''}
 function avisa(t,k){const n=Date.now();k=k||t;if(AVT[k]&&n-AVT[k]<60000)return;AVT[k]=n;logAv(t);try{aviso(t);clearTimeout(avisa.t);avisa.t=setTimeout(()=>aviso(''),7000)}catch(e){}}
 function cycleFx(d){const ks=Object.keys(NAMES);if(MAP.on){if(!MAP.s.length){avisa('Agrega una superficie en el mapeo para cambiarle el efecto.','mapfx');return}const ci=Math.min(Math.max(0,MAP.cur|0),MAP.s.length-1);MAP.cur=ci;const s0=MAP.s[ci],i0=Math.max(0,ks.indexOf(s0.src));s0.src=ks[(i0+d+ks.length)%ks.length];SEL=s0.src;saveM();try{renderMS();ui()}catch(_){}try{aviso(s0.n+': '+NAMES[s0.src]);clearTimeout(cycleFx.t);cycleFx.t=setTimeout(()=>aviso(''),1500)}catch(e){}return}const i=Math.max(0,ks.indexOf(SEL)),k=ks[(i+d+ks.length)%ks.length];setScene(k);try{navigator.mediaSession.metadata=new MediaMetadata({title:'Efecto: '+NAMES[k],artist:'Morf',album:'Ventana flotante'})}catch(e){}try{aviso('Efecto: '+NAMES[k]);clearTimeout(cycleFx.t);cycleFx.t=setTimeout(()=>aviso(''),1500)}catch(e){}}
-function pipFx(d){if(PIP&&!PIPV){cycleFx(d);return true}return false}
+let PIPT=0,USR=0,GUARD=null;
+function pipFx(d){const n=performance.now();logAv('Botón de '+(d>0?'siguiente':'anterior')+(PIP?' (ventana flotante)':''));if(n-PIPT<1500){logAv('Lo ignoré: se acababa de cambiar de ventana');return true}if(PIP&&!PIPV&&document.pictureInPictureElement){USR=n;cycleFx(d);return true}return false}
 const ori=pl=>{let a=0;for(let i=0;i<pl.length;i++){const p=pl[i],q=pl[(i+1)%pl.length];a+=p[0]*q[1]-q[0]*p[1]}return a<0?[...pl].reverse():pl};
 const nid=()=>Math.random().toString(36).slice(2,8);
 function mapGroups(){MAP.s.forEach(m=>{if(!m.id)m.id=nid()});const par=new Map(),ID=new Map(MAP.s.map(m=>[m.id,m]));MAP.s.forEach(m=>par.set(m,m));const fd=m=>{while(par.get(m)!==m)m=par.get(m);return m};
@@ -1244,7 +1246,7 @@ $('#mhide').onclick=()=>mpn.hidden=true;
 $('#mopen').onclick=()=>{$('#sheet').hidden=true;$('#menu').setAttribute('aria-pressed',false);$('#ora').hidden=true;mpn.hidden=false;if(!MAP.on)$('#mpon').click()};
 
 /* Sin conexión y actualizaciones */
-const APP_VERSION='Morf v25.1 · 2026-12-11';let OFFREADY=false;
+const APP_VERSION='Morf v25.2 · 2026-12-12';let OFFREADY=false;
 function offSet(t){$('#offst').textContent=t}
 function offTxt(){return 'Versión '+APP_VERSION+' · '+(navigator.onLine?'en línea':'sin conexión')+(OFFREADY?' · modo sin conexión listo ✔':'')}
 async function offInit(){
@@ -1413,7 +1415,7 @@ const saveLib=()=>{try{localStorage.setItem('vlib',JSON.stringify(LIB))}catch(e)
 function snap(){return{order:[...ORDER],sel:SEL,ly:JSON.parse(JSON.stringify(LY)),bg:{...BG},vf:{...VF},bgh:BGH,bgb:BGB,pal:P.pal,custom:P.custom?[...P.custom]:null,gm:{...GMOD},gma:GMA,shape:P.shape,mv:P.mv,om:P.om,bln:BLN,map:{on:MAP.on,s:JSON.parse(JSON.stringify(MAP.s)),mode:MAPN.mode}}}
 function syncUiState(){document.querySelectorAll('[data-gm]').forEach(b=>b.setAttribute('aria-pressed',!!GMOD[b.dataset.gm]));document.querySelectorAll('[data-sh]').forEach(b=>b.classList.toggle('on',b.dataset.sh===P.shape));document.querySelectorAll('[data-mv]').forEach(b=>b.classList.toggle('on',b.dataset.mv===P.mv));document.querySelectorAll('[data-om]').forEach(b=>b.classList.toggle('on',b.dataset.om===P.om));
  $('#bln').value=BLN;$('#bln').nextElementSibling.textContent=BLN;$('#gma').value=GMA;$('#gma').nextElementSibling.textContent=GMA;$('#mpon').setAttribute('aria-pressed',MAP.on);document.querySelectorAll('[data-mn]').forEach(b=>b.classList.toggle('on',b.dataset.mn===MAPN.mode));bgSync();SPC.length=0}
-function applySnap(s){ORDER=[...s.order];SEL=s.sel;for(const k in s.ly)Object.assign(LY[k],s.ly[k]);Object.assign(BG,s.bg);Object.assign(VF,s.vf);BGH=s.bgh;BGB=s.bgb;setPal(s.pal);if(s.custom){P.custom=[...s.custom];SP=s.custom.map(sprite)}
+function applySnap(s){logAv('Se cargó una escena guardada');ORDER=[...s.order];SEL=s.sel;for(const k in s.ly)Object.assign(LY[k],s.ly[k]);Object.assign(BG,s.bg);Object.assign(VF,s.vf);BGH=s.bgh;BGB=s.bgb;setPal(s.pal);if(s.custom){P.custom=[...s.custom];SP=s.custom.map(sprite)}
  Object.assign(GMOD,s.gm);GMA=s.gma;P.shape=s.shape;P.mv=s.mv;P.om=s.om;BLN=s.bln;MAP.on=s.map.on;MAP.s=JSON.parse(JSON.stringify(s.map.s));MAPN.mode=s.map.mode;MAP.s.forEach(x=>{x.e=MAPN.mode==='o'?1:0;x.g=0});saveM();renderMS();filt();ui();syncUiState()}
 function renderLib(){const el=$('#liblist');el.innerHTML='';LIB.forEach((e,i)=>{const b=document.createElement('button');b.textContent=(e.song?'♫ ':'')+e.n;b.onclick=()=>{applySnap(e.snap);$('#libst').textContent='Escena cargada: '+e.n+(e.song?' · canción: '+(e.song.t||e.song.n):'')};const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Eliminar '+e.n);x.onclick=()=>{LIB.splice(i,1);saveLib();renderLib()};el.append(b,x)})}
 function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
@@ -1425,12 +1427,12 @@ const LIVEFP=[];let LFT=0,FPTHR=.8;
 function bestMatch(){let best=null;LIB.forEach(e=>{const fp=e.song&&e.song.fp;if(!fp||fp.length<8||LIVEFP.length<8)return;let sc=-1;for(let o=0;o+8<=fp.length;o++){let s=0;for(let j=0;j<8;j++){let d=0;for(let k=0;k<12;k++)d+=LIVEFP[j][k]*fp[o+j][k];s+=d}sc=Math.max(sc,s/8)}if(!best||sc>best.sc)best={e,sc}});return best}
 function liveFP(){if(!AU()||!an2||AUL<.015){LIVEFP.length=0;return}an2.getFloatFrequencyData(fd);LIVEFP.push(chroma(i=>Math.pow(10,fd[i]/20),an2.frequencyBinCount,AC.sampleRate/an2.fftSize));if(LIVEFP.length>8)LIVEFP.shift();
  if(LIVEFP.length<8||++LFT%2)return;const best=bestMatch();
- if(best&&best.sc>FPTHR){$('#libst').textContent='Canción reconocida por sonido: '+(best.e.song.t||best.e.song.n)+' ('+Math.round(best.sc*100)+'%)';if(LIBAUTO&&LASTHIT!==best.e.id){LASTHIT=best.e.id;applySnap(best.e.snap)}}}
+ if(best&&best.sc>FPTHR){$('#libst').textContent='Canción reconocida por sonido: '+(best.e.song.t||best.e.song.n)+' ('+Math.round(best.sc*100)+'%)';if(LIBAUTO&&LASTHIT!==best.e.id){LASTHIT=best.e.id;if(LOCK)avisa('Reconocí «'+(best.e.song.t||best.e.song.n)+'». Con "Nada cambia solo" no cargo la escena «'+best.e.n+'» por mi cuenta: tócala en la Biblioteca si la quieres.','lib'+best.e.id);else applySnap(best.e.snap)}}}
 setInterval(liveFP,1000);
 async function songId(f){const ab=await f.arrayBuffer(),u=new Uint8Array(ab.slice(0,262144));let h=2166136261;for(let i=0;i<u.length;i+=7){h^=u[i];h=Math.imul(h,16777619)}return{n:f.name,s:f.size,h:(h>>>0).toString(16)}}
 $('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';LIVEFP.length=0;CURFILE=f;CURSONG=await songId(f);LASTHIT=null;
  const m=LIB.find(x=>x.song&&x.song.h===CURSONG.h&&x.song.s===CURSONG.s);
- if(m){$('#libst').textContent='Canción reconocida: '+(m.song.t||m.song.n)+' → escena «'+m.n+'»';if(LIBAUTO){LASTHIT=m.id;applySnap(m.snap)}}else $('#libst').textContent='Canción nueva: '+f.name+'. Guarda una escena para vincularla.'});
+ if(m){$('#libst').textContent='Canción reconocida: '+(m.song.t||m.song.n)+' → escena «'+m.n+'»';if(LIBAUTO){LASTHIT=m.id;if(LOCK)avisa('Reconocí «'+(m.song.t||m.song.n)+'». Con "Nada cambia solo" no cargo la escena «'+m.n+'» por mi cuenta: tócala en la Biblioteca si la quieres.','libf'+m.id);else applySnap(m.snap)}}else $('#libst').textContent='Canción nueva: '+f.name+'. Guarda una escena para vincularla.'});
 $('#libsave').onclick=async()=>{const n=($('#libname').value.trim()||'Escena '+(LIB.length+1)).slice(0,24),e={id:Date.now(),n,snap:snap(),song:null};
  if(CURSONG&&$('#liblink').getAttribute('aria-pressed')==='true'){e.song={...CURSONG,t:CURSONG.n};try{ensureAudio();const buf=await AC.decodeAudioData(await CURFILE.arrayBuffer());e.song.dur=Math.round(buf.duration);e.song.fp=fpFromBuffer(buf)}catch(err){e.song.fp=null}}
  LIB.push(e);saveLib();renderLib();$('#libname').value='';$('#libst').textContent='Escena guardada: '+n+(e.song?' · vinculada a '+e.song.n+(e.song.fp?' (reconocible por sonido)':''):'.')};
@@ -1848,7 +1850,16 @@ const MORF=(()=>{
  /* ===== v25.1: Mapeo y Oramics se quedan en su lugar y pasan al fondo ===== */
  ['ora','map'].forEach(id=>$('#'+id).addEventListener('pointerdown',()=>{['ora','map'].forEach(o=>$('#'+o).classList.remove('fr'));$('#'+id).classList.add('fr');zPers()},true));
  setInterval(zPers,400);
- return{SAFE,showAck,datos,acceso:()=>estadoLic().acceso,licencia:getLic,verificar:verCodigo,wake:()=>!!WL,bg:()=>!!BGW}})();
+
+ /* ===== v25.2: el efecto no cambia solo al pasar de ventana flotante a pantalla completa ===== */
+ ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,()=>{USR=performance.now()},{passive:true,capture:true}));
+ {const _mi=midiMsg;midiMsg=function(e){USR=performance.now();return _mi.apply(this,arguments)}}
+ function trans(){const t=performance.now();PIPT=t;GUARD={t,order:[...ORDER],sel:SEL};
+  setTimeout(()=>{if(!GUARD||GUARD.t!==t)return;const g=GUARD;GUARD=null;const cambio=JSON.stringify(ORDER)!==JSON.stringify(g.order)||SEL!==g.sel;
+   if(cambio&&USR<g.t&&!MAP.on){ORDER=[...g.order];SEL=g.sel;try{ui()}catch(_){}avisa('Un efecto cambió solo al cambiar de ventana. Lo regresé a como estaba.','revierte')}},2500)}
+ [pv,$('#au')].forEach(e=>{e.addEventListener('enterpictureinpicture',()=>{logAv('Ventana flotante abierta');trans()});e.addEventListener('leavepictureinpicture',()=>{logAv('Ventana flotante cerrada');trans()})});
+ document.addEventListener('visibilitychange',()=>{if(PIP||PIPV)trans()});
+ return{SAFE,showAck,datos,acceso:()=>estadoLic().acceso,licencia:getLic,verificar:verCodigo,wake:()=>!!WL,bg:()=>!!BGW,trans}})();
 </script>
 </body>
 </html>

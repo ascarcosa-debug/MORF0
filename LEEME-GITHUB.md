@@ -1,4 +1,4 @@
-# Morf v25.1 · archivos para GitHub
+# Morf v25.2 · archivos para GitHub
 
 Esta carpeta es plana (sin subcarpetas) a propósito: se sube completa desde la tablet.
 
@@ -21,6 +21,8 @@ Revisa en este orden:
 6. Tras subir una versión nueva, cierra la app por completo y ábrela dos veces: la primera descarga la actualización.
 
 ## Qué probar en la tablet
+
+**Novedades de la v25.2:** los efectos ya no cambian solos al pasar de ventana flotante a pantalla completa. Prueba abrir la ventana flotante, salir, volver y ver que el efecto sigue igual. Si cambia, abre Ajustes, Calidad visual y rendimiento y lee el registro de avisos.
 
 **Novedades de la v25.1:** Mapeo y Oramics ya no se mueven; pasan al fondo (ver abajo).
 
