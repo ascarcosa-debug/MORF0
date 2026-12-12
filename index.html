@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Morf</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data: mediastream:; connect-src 'self' blob: data:; worker-src 'self'; manifest-src 'self'; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data: mediastream:; connect-src 'self' blob: data:; worker-src 'self' blob:; manifest-src 'self'; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Morf: visuales que reaccionan al sonido en tiempo real.">
 <meta name="theme-color" content="#05060d">
@@ -133,6 +133,11 @@ body.ovfx #cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:3;mix-blen
 #vfx{display:none}
 body.bigv #vfx{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);gap:8px;z-index:38;background:rgba(7,8,15,.72);padding:6px 8px;border-radius:12px;backdrop-filter:blur(6px)}
 #vfx button{min-height:40px;min-width:44px}
+body.bigv #p9[hidden]{display:flex!important;position:fixed;left:-200vw;top:0;visibility:hidden;pointer-events:none}
+#vfx button[hidden]{display:none}
+#onrow select,#omrow select{max-width:12em}
+#ora.pn.r:not(.big):not(.free){height:calc(72vh - var(--top) - var(--bs) - 4px)!important;max-height:calc(72vh - var(--top) - var(--bs) - 4px)!important}
+#ora #oc{min-height:170px;flex:1}
 </style>
 </head>
 <body>
@@ -334,6 +339,7 @@ body.bigv #vfx{display:flex;position:fixed;left:50%;transform:translateX(-50%);b
 <p><b>Color y varios efectos:</b> cada superficie tiene su selector de Color (una paleta, o el color propio del efecto) y el botón "+ efecto", que suma hasta tres efectos más a la misma forma, cada uno con su color y su mezcla (Pantalla, Sumar o Encima).</p>
 <p><b>Unir superficies:</b> en "Unir con" eliges otra superficie y las dos se dibujan como una sola, con un efecto continuo que las cruza (se usan los efectos de la primera de la lista). Con "Ninguna" vuelven a separarse.</p>
 <p><b>Más puntos, nuevas formas:</b> "+ punto" agrega un punto en medio del lado más largo (hasta 16) y "− punto" quita el último (mínimo 3). Con más de cuatro puntos o al cambiar un cuadrilátero o un triángulo, la forma pasa a polígono: el efecto se ajusta al rectángulo que la contiene en vez de deformarse con la perspectiva.</p>
+<p><b>Mientras mapeas:</b> el panel de Mapeo se queda abierto cuando abres otro menú (Efectos, Color, Generador…): el menú nuevo se coloca al otro lado de la pantalla y puedes cambiar las velocidades, la intensidad y demás parámetros de los efectos que usan tus superficies. Al tocar una superficie en la lista, Efectos pasa a editar el efecto de esa superficie. En pantalla completa o en la ventana flotante, las flechas cambian el efecto de la superficie activa; con varias superficies, el botón con su nombre cambia cuál es la activa (solo en pantalla completa).</p>
 
 <h3>6. Generador de frecuencias</h3>
 <p><b>Básico:</b> genera un tono puro entre 20 y 2000 Hz. Con "La frecuencia modifica" eliges qué cambia en los efectos (color, velocidad, intensidad, simetrías, tamaño o centro). Con el volumen en 0 los efectos siguen la frecuencia aunque no se oiga.</p>
@@ -342,6 +348,9 @@ body.bigv #vfx{display:flex;position:fixed;left:50%;transform:translateX(-50%);b
 <h3>7. Oramics</h3>
 <p>Inspirado en la máquina de Daphne Oram: dibujas con el dedo cuatro tiras (tono, volumen, timbre y vibrato) y una línea las recorre y las convierte en sonido. En modo Mover desplazas y acercas el lienzo; en Dibujar trazas; en Borrar quitas. "Ampliar" lo agranda al centro.</p>
 <p><b>Guardar:</b> el botón "Guardar" abre una fila para guardar dibujos con nombre y volver a abrirlos. "Audio (WAV)" genera el sonido de una pasada, con la duración que elegiste, sin usar el micrófono. "Imagen" guarda las cuatro tiras como PNG. Los archivos se descargan a tu carpeta de Descargas.</p>
+<p><b>Notas y afinación:</b> con "Libre" el tono es continuo; con una escala (cromática, mayor, menor, pentatónicas o blues) cada punto se ajusta a la nota más cercana de esa escala, y "raíz" es la nota de la que parte. Las líneas del lienzo marcan las octavas con su nombre. La afinación usa el La4 del afinador (440 Hz por defecto). "Rango" define cuántas octavas abarca la tira de Tono.</p>
+<p><b>Octavas y dirección:</b> "Oct −" y "Oct +" suben o bajan todo el sonido una octava (de −4 a +4). "A la inversa" recorre el dibujo de derecha a izquierda; "Ida y vuelta" lo recorre hacia adelante y luego hacia atrás. El WAV exportado respeta estos ajustes.</p>
+<p><b>MIDI:</b> con el botón MIDI eliges qué hacen las teclas: "transponen" (la última tecla fija la transposición respecto al Do central, que no cambia nada) o "tocan" (el sonido empieza al pulsar una tecla y se detiene al soltarla). Para cambiar octavas desde el controlador, pulsa "Oct −", "Oct +", "Perilla de octava" o "Perilla de raíz" y luego mueve el control que quieras asignar. Las perillas dan las octavas de −3 a +3 y las 12 notas de la raíz. En la mayoría de los teclados, los botones de octava del propio controlador desplazan los números de nota que envía, así que también cambian la transposición; con el MiniLab 3 conviene comprobarlo.</p>
 
 <h3>8. Afinador</h3>
 <p><b>Automático:</b> reconoce qué cuerdas suenan y cuántos cents están alejadas de su nota; si eliges "Cromático" muestra las notas que oye. <b>Manual:</b> eliges la cuerda y la aguja marca contra esa cuerda (el número muestra la diferencia real, aunque la aguja se detenga en ±50). Hay guitarra de 6 y 7 cuerdas, guitarra en Re bajo, bajo de 4 y 5 cuerdas, ukulele, violín o mandolina, viola y chelo. La nota se afirma como afinada después de mantenerse unos instantes dentro de ±5 cents, para que la aguja no parpadee. "Oír cuerda" reproduce su nota de referencia. Es una detección aproximada: con acordes muy cargados puede confundir armónicos.</p>
@@ -372,9 +381,12 @@ body.bigv #vfx{display:flex;position:fixed;left:50%;transform:translateX(-50%);b
 <p><b>Biblioteca (Ajustes):</b> guarda "escenas" (efectos, capas, colores, fondo y mapeo) y puede vincularlas a una canción. Carga el archivo de audio, ponle nombre a la escena y guarda con "Vincular la canción cargada" activo. Si más tarde cargas el mismo archivo, la app lo reconoce y aplica su escena. También intenta reconocerla por el sonido comparando su huella de acordes; es aproximado y solo reconoce canciones que ya archivaste. No identifica canciones desconocidas como lo hace un servicio en internet.</p>
 <p><b>Mover y cambiar el tamaño:</b> el generador, Oramics y el mapeo se pueden arrastrar por la barra de título a cualquier parte de la pantalla y ajustar con la esquina inferior derecha. "Fijar" los devuelve a su lugar. La vista pequeña se mueve con un dedo y se agranda o se encoge pellizcando con dos dedos; el tamaño se recuerda.</p>
 <p><b>Efectos en la ventana flotante:</b> en la ventana flotante de efectos, los botones anterior y siguiente (los mismos de las notificaciones de audio) cambian el efecto sin volver a la pantalla completa. Android decide qué botones muestra la ventana; en algunos equipos solo aparecen pausa y los dos de pista. Si la ventana muestra el video, esos botones cambian de pista.</p>
-<p><b>Video en pantalla completa:</b> abajo aparece una barra con "Efectos" (los suma o los quita sobre el video) y dos flechas para cambiar de efecto. La opacidad se ajusta en el reproductor.</p>
+<p><b>Segundo plano:</b> al salir de Morf con la ventana flotante de efectos abierta, la app sigue dibujando con la misma calidad: no baja la resolución ni la fluidez por su cuenta, y mide el rendimiento solo cuando la ves. Para que Chrome no frene a la app oculta, Morf usa un temporizador propio en segundo plano; también lo usa Oramics cuando suena y sales de la app. Con música de Morf (el reproductor) Chrome además la trata como una app que está sonando y no la frena. Si el sistema cierra la ventana flotante o Chrome, no hay forma de evitarlo desde la web. Dejar la tablet conectada ayuda.</p>
+<p><b>Video en pantalla completa:</b> abajo aparece una barra con "Efectos" (los suma o los quita sobre el video) y dos flechas para cambiar de efecto. La opacidad se ajusta en el reproductor. "Salir del video" deja el video y vuelve a mostrar los efectos en pantalla completa.</p>
+<p><b>Menús con el video en pantalla completa:</b> los menús se abren encima del video sin detenerlo. Si cierras el reproductor, el video sigue a pantalla completa hasta que pulses "Salir del video" o lo cambies en el reproductor (Vista).</p>
 <h3>12. Batería y rendimiento</h3>
 <ul>
+<li><b>Ventana flotante y batería:</b> con la ventana flotante abierta y la app oculta, el consumo y el calor son los mismos que con la app a la vista, porque la calidad no baja.</li>
 <li><b>Pantalla siempre encendida:</b> viene activada y evita que la pantalla se apague mientras usas Morf (Ajustes &gt; Calidad visual y rendimiento). Si apagas tú la pantalla, la app deja de dibujar. La ventana flotante no puede mantener la pantalla encendida desde el navegador.</li>
 <li><b>Solo audio</b> (en el reproductor) pausa los visuales aunque la pantalla esté encendida. Es lo que más batería ahorra.</li>
 <li><b>Nada cambia solo:</b> viene activado. La app no baja la calidad, no cambia de efecto, no quita el brillo ni baja a 30 fotogramas por su cuenta: solo te avisa (por ejemplo, si va lenta o si detecta otro género) y anota los avisos recientes en Ajustes &gt; Calidad visual y rendimiento. Si lo apagas, vuelven el ahorro automático (30 fotogramas tras tres segundos sin sonido) y la calidad automática.</li>
@@ -452,6 +464,9 @@ body.bigv #vfx{display:flex;position:fixed;left:50%;transform:translateX(-50%);b
  <div id="ohd"><span>Oramics</span><span class="oh"><button data-dock>Fijar</button><button id="ofull" title="Ampliar" aria-label="Ampliar">⤢</button><button id="ohide" title="Ocultar (el sonido sigue)" aria-label="Ocultar">–</button><button id="oclose" title="Cerrar" aria-label="Cerrar">×</button></span></div>
  <div class="tb"><button data-om2="m" class="on">Mover</button><button data-om2="d">Dibujar</button><button data-om2="e">Borrar</button><button id="ofit">Ajustar</button><i></i><button data-st="0" class="on">Tono</button><button data-st="1">Vol.</button><button data-st="2">Timbre</button><button data-st="3">Vibr.</button></div>
  <div class="tb"><button id="oplay">▶ Tocar</button><button id="oclr">Limpiar</button><button id="oq" aria-pressed="false">Notas</button><label class="dur">Duración <input id="odur" type="range" min="2" max="30" step="1" value="8"><output>8</output> s</label><button id="osv" aria-pressed="false">Guardar</button><span id="ohint"></span></div>
+ <div class="tb" id="onrow"><select id="osc" aria-label="Escala"><option value="lib">Libre</option><option value="cr">Cromática</option><option value="ma">Mayor</option><option value="mi">Menor</option><option value="pm">Pentatónica mayor</option><option value="pn">Pentatónica menor</option><option value="bl">Blues</option></select><select id="orz" aria-label="Nota raíz"><option value="0">Do</option><option value="1">Do♯</option><option value="2">Re</option><option value="3">Re♯</option><option value="4">Mi</option><option value="5">Fa</option><option value="6">Fa♯</option><option value="7">Sol</option><option value="8">Sol♯</option><option value="9">La</option><option value="10">La♯</option><option value="11">Si</option></select><button id="oocm" aria-label="Bajar una octava">Oct −</button><output id="oocv">0</output><button id="oocp" aria-label="Subir una octava">Oct +</button><select id="osp" aria-label="Rango en octavas"><option value="2">2 oct</option><option value="3">3 oct</option><option value="4">4 oct</option><option value="5">5 oct</option><option value="6">6 oct</option><option value="7">7 oct</option></select><button id="orev" aria-pressed="false">A la inversa</button><button id="opp" aria-pressed="false">Ida y vuelta</button><button id="omid" aria-pressed="false">MIDI</button></div>
+ <div class="tb" id="omrow" hidden><select id="omm" aria-label="Qué hacen las teclas"><option value="off">Teclas: nada</option><option value="tr">Teclas transponen</option><option value="gate">Teclas tocan</option></select><button data-ol="dn">Oct −</button><button data-ol="up">Oct +</button><button data-ol="ok">Perilla de octava</button><button data-ol="rk">Perilla de raíz</button><button id="olclr">Borrar</button></div>
+ <div class="tb"><span id="onote"></span></div>
  <div class="tb" id="osrow" hidden><input id="oname" type="text" placeholder="Nombre" maxlength="20" style="width:7em"><button id="osave">Guardar dibujo</button><select id="osel" aria-label="Dibujos guardados"></select><button id="oload">Abrir</button><button id="odelz">Borrar</button><button id="owav">Audio (WAV)</button><button id="opng">Imagen</button></div>
 <canvas id="oc"></canvas>
 </div>
@@ -463,7 +478,7 @@ body.bigv #vfx{display:flex;position:fixed;left:50%;transform:translateX(-50%);b
 
 
 
-<div id="vfx"><button id="vfxp" aria-label="Efecto anterior">◀</button><button id="vfxt" aria-pressed="true">Efectos</button><button id="vfxn" aria-label="Efecto siguiente">▶</button></div>
+<div id="vfx"><button id="vfxb" title="Dejar el video y volver a los efectos en pantalla completa">⤺ Salir del video</button><button id="vfxp" aria-label="Efecto anterior">◀</button><button id="vfxt" aria-pressed="true">Efectos</button><button id="vfxn" aria-label="Efecto siguiente">▶</button><button id="vfxs" hidden>Superficie 1</button></div>
 <div id="morfcover" hidden><img id="mfcimg" alt=""></div>
 <div id="mfmaster" class="mfov" role="dialog" aria-modal="true" aria-labelledby="cmti" hidden><div class="box">
 <h2 id="cmti">Control maestro</h2>
@@ -496,11 +511,11 @@ body.bigv #vfx{display:flex;position:fixed;left:50%;transform:translateX(-50%);b
 <h3>Luces y movimiento</h3>
 <p>Las imágenes cambian rápido y pueden tener destellos. Si tienes epilepsia fotosensible o eres sensible a las luces intermitentes, activa el modo seguro o no uses la app. Si sientes mareo o malestar, detente. El modo seguro reduce los destellos, pero no garantiza que desaparezcan.</p>
 <h3>Volumen y frecuencias</h3>
-<p>El generador, Oramics y el afinador producen tonos. Baja el volumen antes de empezar y cuida los agudos fuertes con audífonos: pueden dañar el oído o las bocinas.</p>
+<p>El generador, Oramics y el afinador producen tonos. Baja el volumen antes de empezar y cuida los agudos fuertes con audífonos: pueden dañar el oído o las bocinas. En Oramics, las octavas altas y la reproducción a la inversa pueden sonar muy agudas o inesperadas.</p>
 <h3>Tus datos</h3>
 <p>Lo que guardas (escenas, paletas, dibujos, ajustes) vive solo en este dispositivo. Si borras los datos de la app, cambias de equipo o el sistema libera espacio, se pierde. Guarda una copia en Ajustes, Mis datos.</p>
 <h3>Presentaciones en vivo</h3>
-<p>Morf se ofrece tal cual, sin garantías. Según el dispositivo puede ir lenta o cerrarse. Pruébala antes de usarla frente a público. Con la calidad al máximo y la pantalla siempre encendida, la batería se gasta más rápido y el equipo se calienta: en sesiones largas conéctalo a la corriente. La app no baja la calidad por su cuenta; solo te avisa si va lenta.</p>
+<p>Morf se ofrece tal cual, sin garantías. Según el dispositivo puede ir lenta o cerrarse. Pruébala antes de usarla frente a público. Con la calidad al máximo y la pantalla siempre encendida, la batería se gasta más rápido y el equipo se calienta: en sesiones largas conéctalo a la corriente. La app no baja la calidad por su cuenta; solo te avisa si va lenta. Con la ventana flotante abierta y la app en segundo plano sigue dibujando a plena calidad, así que el consumo de batería y el calor se mantienen.</p>
 <label><input type="checkbox" id="mfsafe"> Activar el modo seguro (menos destellos)</label>
 <div class="chips"><button id="mfok">Entendido, continuar</button></div>
 <p class="note"><a href="privacy.html" target="_blank" rel="noopener">Privacidad</a> · <a href="terminos.html" target="_blank" rel="noopener">Términos de uso</a></p>
@@ -927,7 +942,7 @@ const NAMES={k:'Caleidoscopio',s:'Humo',f:'Fuego',m:'Material',n:'Nebulosa',u:'F
 let LOCK=(()=>{try{return localStorage.getItem('morf.lock')!=='0'}catch(e){return true}})(),AVLOG=[],AVT={};
 function logAv(t){const d=new Date();AVLOG.unshift(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' '+t);AVLOG.length=Math.min(AVLOG.length,10);const e=document.getElementById('avlog');if(e)e.textContent=AVLOG.length?'Registro: '+AVLOG.join(' · '):''}
 function avisa(t,k){const n=Date.now();k=k||t;if(AVT[k]&&n-AVT[k]<60000)return;AVT[k]=n;logAv(t);try{aviso(t);clearTimeout(avisa.t);avisa.t=setTimeout(()=>aviso(''),7000)}catch(e){}}
-function cycleFx(d){const ks=Object.keys(NAMES);if(MAP.on){avisa('El mapeo está activo: cambia el efecto de cada superficie desde su panel.','mapfx');return}const i=Math.max(0,ks.indexOf(SEL)),k=ks[(i+d+ks.length)%ks.length];setScene(k);try{navigator.mediaSession.metadata=new MediaMetadata({title:'Efecto: '+NAMES[k],artist:'Morf',album:'Ventana flotante'})}catch(e){}try{aviso('Efecto: '+NAMES[k]);clearTimeout(cycleFx.t);cycleFx.t=setTimeout(()=>aviso(''),1500)}catch(e){}}
+function cycleFx(d){const ks=Object.keys(NAMES);if(MAP.on){if(!MAP.s.length){avisa('Agrega una superficie en el mapeo para cambiarle el efecto.','mapfx');return}const ci=Math.min(Math.max(0,MAP.cur|0),MAP.s.length-1);MAP.cur=ci;const s0=MAP.s[ci],i0=Math.max(0,ks.indexOf(s0.src));s0.src=ks[(i0+d+ks.length)%ks.length];SEL=s0.src;saveM();try{renderMS();ui()}catch(_){}try{aviso(s0.n+': '+NAMES[s0.src]);clearTimeout(cycleFx.t);cycleFx.t=setTimeout(()=>aviso(''),1500)}catch(e){}return}const i=Math.max(0,ks.indexOf(SEL)),k=ks[(i+d+ks.length)%ks.length];setScene(k);try{navigator.mediaSession.metadata=new MediaMetadata({title:'Efecto: '+NAMES[k],artist:'Morf',album:'Ventana flotante'})}catch(e){}try{aviso('Efecto: '+NAMES[k]);clearTimeout(cycleFx.t);cycleFx.t=setTimeout(()=>aviso(''),1500)}catch(e){}}
 function pipFx(d){if(PIP&&!PIPV){cycleFx(d);return true}return false}
 const ori=pl=>{let a=0;for(let i=0;i<pl.length;i++){const p=pl[i],q=pl[(i+1)%pl.length];a+=p[0]*q[1]-q[0]*p[1]}return a<0?[...pl].reverse():pl};
 const nid=()=>Math.random().toString(36).slice(2,8);
@@ -954,7 +969,7 @@ function render(t,dt){let act=MAP.on?[...new Set(MAP.s.flatMap(s=>[lkey(s.src,s.
 function setScene(k){ORDER=[k];SEL=k;logAv('Efecto: '+(NAMES[k]||k));ui()}
 const KEYS=[['speed','sp'],['inten','i'],['seg','g'],['lop','op'],['lx','x'],['ly','y'],['lz','z']];
 function ui(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',ORDER.includes(b.dataset.s)));
- const ls=$('#lsel');ls.innerHTML='';const lst=[...new Set([...ORDER,...(MAP.on?MAP.s.map(s=>s.src):[])])];if(!lst.includes(SEL))SEL=lst[0]||SEL;
+ const ls=$('#lsel');ls.innerHTML='';const lst=[...new Set([...ORDER,...(MAP.on?MAP.s.flatMap(s=>[s.src,...(s.ex||[]).map(e=>e.src)]):[])])];if(!lst.includes(SEL))SEL=lst[0]||SEL;
  lst.forEach(k=>{const b=document.createElement('button');b.textContent=NAMES[k];if(k===SEL)b.classList.add('on');b.onclick=()=>{SEL=k;ui()};ls.append(b)});
  const L=LY[SEL];P.scene=SEL;KEYS.forEach(([id,key])=>{const e=$('#'+id);e.value=L[key];e.nextElementSibling.textContent=(+L[key]).toFixed(key==='g'?0:2)});
  $('#lbl').value=L.bl;$('#lpal').value=L.pal;$('#kopts').hidden=SEL!=='k';$('#oopts').hidden=SEL!=='o';$('#bopts').hidden=SEL!=='b'}
@@ -978,18 +993,18 @@ function mapDraw(w,h){const edit=MAP.edit&&!document.body.classList.contains('nm
   else{const xs=Q.map(q=>q[0]),ys=Q.map(q=>q[1]),x0=Math.min(...xs),y0=Math.min(...ys);MX.save();MX.beginPath();Q.forEach((q,i)=>i?MX.lineTo(q[0],q[1]):MX.moveTo(q[0],q[1]));MX.closePath();MX.clip();MX.drawImage(img,x0,y0,Math.max(...xs)-x0,Math.max(...ys)-y0);MX.restore()}}}
  MX.globalAlpha=1;MX.globalCompositeOperation='source-over';if(edit){MX.lineWidth=2*ds;MX.font=12*ds*UI.fm/15+'px system-ui';MX.textAlign='center';for(const s of MAP.s){MX.strokeStyle='#7fd1ae';MX.beginPath();s.p.forEach((q,i)=>i?MX.lineTo(q[0]*w,q[1]*h):MX.moveTo(q[0]*w,q[1]*h));MX.closePath();MX.stroke();s.p.forEach((q,i)=>{MX.fillStyle='#07080f';MX.beginPath();MX.arc(q[0]*w,q[1]*h,13*ds,0,7);MX.fill();MX.stroke();MX.fillStyle='#e9ecf5';MX.fillText(i+1,q[0]*w,q[1]*h+4*ds)})}}}
 function addS(t){if(MAP.s.length>=12)return;const n=MAP.s.length,o=(n%8)*.025,pts=t==='t'?[[.5,.25+o],[.72+o,.7],[.28+o,.7]]:t==='p'?[0,1,2,3,4,5].map(i=>[.5+o+.2*Math.cos(i*1.047),.5+o+.2*Math.sin(i*1.047)]):[[.3+o,.3+o],[.7+o,.3+o],[.7+o,.7+o],[.3+o,.7+o]];MAP.s.push({id:nid(),n:'Superficie '+(n+1),t,p:pts,src:SEL,op:1});saveM();renderMS();ui()}
-function renderMS(){const el=$('#mslist');el.innerHTML='';MAP.s.forEach((s,si)=>{const d=document.createElement('div');d.className='row';d.style.gridTemplateColumns='1fr 1.2fr auto';const sp=document.createElement('span');sp.textContent=s.n;const se=document.createElement('select');Object.keys(NAMES).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=NAMES[k];se.append(o)});se.value=s.src;se.onchange=()=>{s.src=se.value;saveM();ui()};const x=document.createElement('button');x.textContent='Quitar';x.onclick=()=>{MAP.s.splice(si,1);saveM();renderMS();ui()};d.append(sp,se,x);el.append(d);
- const o=document.createElement('div');o.className='row';o.style.gridTemplateColumns='auto 1fr auto';const lb=document.createElement('span');lb.textContent='Opacidad';const r=document.createElement('input');r.type='range';r.min=0;r.max=1;r.step=.05;r.value=s.op;r.oninput=()=>s.op=+r.value;r.onchange=saveM;o.dataset.op=si;o.append(lb,r);
+function renderMS(){const el=$('#mslist');el.innerHTML='';MAP.s.forEach((s,si)=>{const d=document.createElement('div');d.className='row';d.style.gridTemplateColumns='1fr 1.2fr auto';const sp=document.createElement('span');sp.textContent=s.n;const se=document.createElement('select');Object.keys(NAMES).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=NAMES[k];se.append(o)});se.value=s.src;se.onchange=()=>{s.src=se.value;SEL=s.src;saveM();ui()};const x=document.createElement('button');x.textContent='Quitar';x.onclick=()=>{MAP.s.splice(si,1);saveM();renderMS();ui()};d.dataset.si=si;d.append(sp,se,x);el.append(d);
+ const o=document.createElement('div');o.className='row';o.style.gridTemplateColumns='auto 1fr auto';const lb=document.createElement('span');lb.textContent='Opacidad';const r=document.createElement('input');r.type='range';r.min=0;r.max=1;r.step=.05;r.value=s.op;r.oninput=()=>s.op=+r.value;r.onchange=saveM;o.dataset.op=si;o.dataset.si=si;o.append(lb,r);
  o.append(document.createElement('i'));el.append(o);
   const mk=(opts,cur,cb)=>{const q=document.createElement('select');opts.forEach(([v,t])=>{const e=document.createElement('option');e.value=v;e.textContent=t;q.append(e)});q.value=String(cur);q.onchange=()=>cb(q.value);return q};
   const palO=[['-1','Color del efecto'],...PALS.map((p,i)=>[String(i),p.n])],fxO=Object.keys(NAMES).map(k=>[k,NAMES[k]]),blO=[['screen','Pantalla'],['lighter','Sumar'],['source-over','Encima']];
-  const co=document.createElement('div');co.className='row';co.style.gridTemplateColumns='auto 1fr auto';const cl=document.createElement('span');cl.textContent='Color';
-  const cs=mk(palO,s.pal==null?-1:s.pal,v=>{s.pal=+v;saveM()}),ad=document.createElement('button');ad.textContent='+ efecto';ad.disabled=(s.ex||[]).length>=3;ad.onclick=()=>{(s.ex=s.ex||[]).push({src:s.src==='k'?'f':'k',pal:-1,op:1,bl:'screen'});saveM();renderMS()};co.append(cl,cs,ad);el.append(co);
-  const GRP=mapGroups(),ur=document.createElement('div');ur.className='row';ur.style.gridTemplateColumns='auto 1fr';const ul=document.createElement('span');ul.textContent='Unir con';ur.append(ul,mk([['','Ninguna'],...MAP.s.filter(m=>m!==s).map(m=>[m.id,m.n])],s.u||'',v=>{s.u=v;saveM();renderMS()}));el.append(ur);
-  const nr=document.createElement('div');nr.className='row';nr.style.gridTemplateColumns='1fr auto auto';const nl=document.createElement('span'),ld=GRP.LD.get(s);nl.textContent='Puntos: '+s.p.length+(ld?' · se dibuja con «'+ld.n+'»':GRP.GM.has(s)?' · lleva a '+(GRP.GM.get(s).length-1)+' unida(s)':'');
+  const co=document.createElement('div');co.className='row';co.dataset.si=si;co.style.gridTemplateColumns='auto 1fr auto';const cl=document.createElement('span');cl.textContent='Color';
+  const cs=mk(palO,s.pal==null?-1:s.pal,v=>{s.pal=+v;saveM()}),ad=document.createElement('button');ad.textContent='+ efecto';ad.disabled=(s.ex||[]).length>=3;ad.onclick=()=>{(s.ex=s.ex||[]).push({src:s.src==='k'?'f':'k',pal:-1,op:1,bl:'screen'});saveM();renderMS();ui()};co.append(cl,cs,ad);el.append(co);
+  const GRP=mapGroups(),ur=document.createElement('div');ur.className='row';ur.dataset.si=si;ur.style.gridTemplateColumns='auto 1fr';const ul=document.createElement('span');ul.textContent='Unir con';ur.append(ul,mk([['','Ninguna'],...MAP.s.filter(m=>m!==s).map(m=>[m.id,m.n])],s.u||'',v=>{s.u=v;saveM();renderMS()}));el.append(ur);
+  const nr=document.createElement('div');nr.className='row';nr.dataset.si=si;nr.style.gridTemplateColumns='1fr auto auto';const nl=document.createElement('span'),ld=GRP.LD.get(s);nl.textContent='Puntos: '+s.p.length+(ld?' · se dibuja con «'+ld.n+'»':GRP.GM.has(s)?' · lleva a '+(GRP.GM.get(s).length-1)+' unida(s)':'');
   const pm=document.createElement('button');pm.textContent='+ punto';pm.disabled=s.p.length>=16;pm.onclick=()=>{addPt(s);saveM();renderMS()};const pn=document.createElement('button');pn.textContent='− punto';pn.disabled=s.p.length<=3;pn.onclick=()=>{delPt(s);saveM();renderMS()};nr.append(nl,pm,pn);el.append(nr);
-  (s.ex||[]).forEach((e,ei)=>{const r2=document.createElement('div');r2.className='row';r2.style.gridTemplateColumns='1fr 1fr 1fr auto';const rm=document.createElement('button');rm.textContent='×';rm.setAttribute('aria-label','Quitar este efecto');rm.onclick=()=>{s.ex.splice(ei,1);saveM();renderMS()};
-   r2.append(mk(fxO,e.src,v=>{e.src=v;saveM()}),mk(palO,e.pal==null?-1:e.pal,v=>{e.pal=+v;saveM()}),mk(blO,e.bl||'screen',v=>{e.bl=v;saveM()}),rm);el.append(r2)})})}
+  (s.ex||[]).forEach((e,ei)=>{const r2=document.createElement('div');r2.className='row';r2.dataset.si=si;r2.style.gridTemplateColumns='1fr 1fr 1fr auto';const rm=document.createElement('button');rm.textContent='×';rm.setAttribute('aria-label','Quitar este efecto');rm.onclick=()=>{s.ex.splice(ei,1);saveM();renderMS();ui()};
+   r2.append(mk(fxO,e.src,v=>{e.src=v;saveM();ui()}),mk(palO,e.pal==null?-1:e.pal,v=>{e.pal=+v;saveM()}),mk(blO,e.bl||'screen',v=>{e.bl=v;saveM()}),rm);el.append(r2)})})}
 $('#mpon').onclick=e=>{MAP.on=!MAP.on;e.target.setAttribute('aria-pressed',MAP.on);if(MAP.on&&!MAP.s.length)addS('q');ui()};
 $('#mped').onclick=e=>{MAP.edit=!MAP.edit;e.target.setAttribute('aria-pressed',MAP.edit)};
 document.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>addS(b.dataset.ms));
@@ -1003,6 +1018,18 @@ stg.addEventListener('pointerup',()=>{if(DR){DR=null;saveM()}});
 
 /* Oramics: dibujar tiras que se leen como sonido (táctil) */
 const OS=[0,1,2,3].map(()=>new Float32Array(256).fill(-1));let OST=0,OQ=false,OL=null;
+/* Oramics v25: notas, afinación, octavas, inversión y MIDI */
+const SCL={cr:[0,1,2,3,4,5,6,7,8,9,10,11],ma:[0,2,4,5,7,9,11],mi:[0,2,3,5,7,8,10],pm:[0,2,4,7,9],pn:[0,3,5,7,10],bl:[0,3,5,6,7,10]};
+const ORS={sc:'lib',root:0,oct:0,span:5,low:33,tr:0,rev:false,pp:false,mm:'off',learn:null,held:[]},ORM={dn:null,up:null,ok:null,rk:null},ORL={};
+try{const d=JSON.parse(localStorage.getItem('vors')||'null');if(d){if(d.sc==='lib'||SCL[d.sc])ORS.sc=d.sc;ORS.root=Math.min(11,Math.max(0,d.root|0));ORS.oct=Math.min(4,Math.max(-4,d.oct|0));ORS.span=Math.min(7,Math.max(2,d.span|0||5));ORS.rev=!!d.rev;ORS.pp=!!d.pp;if(['off','tr','gate'].includes(d.mm))ORS.mm=d.mm}
+ const m=JSON.parse(localStorage.getItem('vorm')||'null');if(m)['dn','up','ok','rk'].forEach(k=>{if(typeof m[k]==='string'&&/^[CN]\d{1,2}:\d{1,3}$/.test(m[k]))ORM[k]=m[k]})}catch(e){}
+OQ=ORS.sc!=='lib';
+const oraSave=()=>{try{localStorage.setItem('vors',JSON.stringify({sc:ORS.sc,root:ORS.root,oct:ORS.oct,span:ORS.span,rev:ORS.rev,pp:ORS.pp,mm:ORS.mm}));localStorage.setItem('vorm',JSON.stringify(ORM))}catch(e){}};
+const A4o=()=>(typeof TU!=='undefined'&&TU&&TU.a4)||440;
+function oraMidi(tn){let m=ORS.low+tn*ORS.span*12;if(ORS.sc!=='lib'){const S=SCL[ORS.sc],r=ORS.root,b=Math.floor((m-r)/12)*12+r;let best=m,bd=1e9;for(let o=-12;o<=12;o+=12)for(const d of S){const c=b+o+d,dd=Math.abs(c-m);if(dd<bd){bd=dd;best=c}}m=best}return m}
+const oraHz=tn=>A4o()*Math.pow(2,(oraMidi(tn)+ORS.oct*12+ORS.tr-69)/12);
+const oraPos=p=>{if(ORS.pp){const q=p*2;p=q<1?q:2-q}return ORS.rev?1-p:p};
+const ornm=m=>{m=Math.round(m);return NN[((m%12)+12)%12]+(Math.floor(m/12)-1)};
 const oc=$('#oc'),ox=oc.getContext('2d'),OCOL=['#7fd1ae','#ffb347','#9b8cff','#ff6b9d'];
 const OV={x:0,y:0,zx:1,zy:1},PTS=new Map(),clampN=(v,a,b)=>Math.max(a,Math.min(b,v));let OMODE='m',PIN=null;
 const o2y=(v,h)=>(1-(v-OV.y)*OV.zy)*h,py2v=(y,h)=>(1-y/h)/OV.zy+OV.y,px2c=(x,w)=>Math.floor((x/w/OV.zx+OV.x)*256);
@@ -1011,7 +1038,8 @@ function oraDraw(){if($('#ora').hidden)return;const w=oc.width=oc.clientWidth,h=
  const strip=(s,a)=>{ox.strokeStyle=OCOL[s];ox.globalAlpha=a;ox.lineWidth=s===OST?3:1.5;ox.beginPath();let pen=false;for(let c=0;c<256;c++){const v=OS[s][c];if(v<0){pen=false;continue}const x=((c+.5)/256-OV.x)*OV.zx*w,y=o2y(v,h);pen?ox.lineTo(x,y):ox.moveTo(x,y);pen=true}ox.stroke();ox.globalAlpha=1};
  for(let s=3;s>=0;s--)if(s!==OST)strip(s,.28);strip(OST,1);
  if(ORA){const x=(ORA.pos-OV.x)*OV.zx*w;ox.strokeStyle='#fff';ox.lineWidth=2;ox.beginPath();ox.moveTo(x,0);ox.lineTo(x,h);ox.stroke()}
- ox.fillStyle='#8f98b3';ox.font=Math.round(12*UI.fo/15)+'px system-ui';ox.fillText('Vista '+OV.zx.toFixed(1)+'× · '+OV.zy.toFixed(1)+'×',8,16)}
+ if(OST===0){ox.strokeStyle='#3a4268';ox.lineWidth=1;ox.fillStyle='#b9c2e0';ox.font=Math.round(11*UI.fo/15)+'px system-ui';for(let i=0;i<=ORS.span;i++){const y=o2y(i/ORS.span,h);if(y<12||y>h+4)continue;ox.beginPath();ox.moveTo(0,y);ox.lineTo(w,y);ox.stroke();ox.fillText(ornm(ORS.low+i*12+ORS.oct*12+ORS.tr),4,y-3)}}
+ ox.fillStyle='#8f98b3';ox.font=Math.round(12*UI.fo/15)+'px system-ui';ox.textAlign='right';ox.fillText('Vista '+OV.zx.toFixed(1)+'× · '+OV.zy.toFixed(1)+'×',w-8,16);ox.textAlign='left'}
 function opaint(e){const r=oc.getBoundingClientRect(),c=clampN(px2c(e.clientX-r.left,r.width),0,255),v=clampN(py2v(e.clientY-r.top,r.height),0,1);
  if(OMODE==='e'){const k=Math.max(2,Math.round(4/OV.zx));for(let i=c-k;i<=c+k;i++)if(i>=0&&i<256)OS[OST][i]=-1}
  else{if(OL){const a=Math.min(OL.c,c),b=Math.max(OL.c,c);for(let k=a;k<=b;k++){const t=b===a?1:(k-OL.c)/(c-OL.c);OS[OST][k]=OL.v+(v-OL.v)*t}}else OS[OST][c]=v;OL={c,v}}
@@ -1039,13 +1067,44 @@ $('#ofull').onclick=e=>{const b=ora.classList.toggle('big');e.target.textContent
 $('#ohide').onclick=()=>ora.hidden=true;
 function oraStart(){ensureAudio();const o=AC.createOscillator(),fl=AC.createBiquadFilter(),g=AC.createGain(),lf=AC.createOscillator(),lg=AC.createGain();o.type='sawtooth';fl.type='lowpass';lf.frequency.value=5.5;lg.gain.value=0;lf.connect(lg);lg.connect(o.frequency);g.gain.value=0;o.connect(fl);fl.connect(g);g.connect(AC.destination);g.connect(an);o.start();lf.start();ORA={o,fl,g,lg,lf,t0:performance.now(),f:0,pos:0};$('#oplay').textContent='■ Parar'}
 function oraStop(){if(!ORA)return;const{o,g,lf}=ORA;g.gain.setTargetAtTime(0,AC.currentTime,.05);setTimeout(()=>{try{o.stop();lf.stop();g.disconnect()}catch(e){}},300);ORA=null;$('#oplay').textContent='▶ Tocar';oraDraw()}
-function oraTick(){if(!ORA)return;const dur=+$('#odur').value,pos=((performance.now()-ORA.t0)/1000/dur)%1,c=Math.floor(pos*256),tn=OS[0][c],vo=OS[1][c],tm=OS[2][c],vb=OS[3][c],now=AC.currentTime;ORA.pos=pos;
- if(tn>=0){let n=tn*60;if(OQ)n=Math.round(n);const f=55*Math.pow(2,n/12);ORA.f=f;ORA.o.frequency.setTargetAtTime(f,now,.01);ORA.g.gain.setTargetAtTime((vo<0?.6:vo)*.18,now,.02)}else{ORA.g.gain.setTargetAtTime(0,now,.03);ORA.f=0}
+function oraTick(){if(!ORA)return;const dur=+$('#odur').value,pos=oraPos(((performance.now()-ORA.t0)/1000/dur)%1),c=Math.min(255,Math.floor(pos*256)),tn=OS[0][c],vo=OS[1][c],tm=OS[2][c],vb=OS[3][c],now=AC.currentTime;ORA.pos=pos;
+ if(tn>=0&&!(ORS.mm==='gate'&&!ORS.held.length)){const f=oraHz(tn);ORA.f=f;ORA.m=oraMidi(tn)+ORS.oct*12+ORS.tr;ORA.o.frequency.setTargetAtTime(f,now,.01);ORA.g.gain.setTargetAtTime((vo<0?.6:vo)*.18,now,.02)}else{ORA.g.gain.setTargetAtTime(0,now,.03);ORA.f=0}
  ORA.fl.frequency.setTargetAtTime(300*Math.pow(2,(tm<0?.6:tm)*5),now,.02);ORA.lg.gain.setTargetAtTime((vb<0?0:vb)*ORA.f*.05,now,.02);oraDraw()}
 setInterval(oraTick,25);
+let ONL='';
+function oraNote(){const e=document.getElementById('onote');if(!e)return;let t=(ORA&&ORA.f)?ornm(ORA.m)+' · '+Math.round(ORA.f*10)/10+' Hz':'La4 = '+A4o()+' Hz';t+=' · octava '+(ORS.oct>0?'+':'')+ORS.oct+(ORS.tr?' · transposición '+(ORS.tr>0?'+':'')+ORS.tr:'')+(ORS.mm==='gate'?' · las teclas tocan':ORS.mm==='tr'?' · las teclas transponen':'');if(t!==ONL){ONL=t;e.textContent=t}}
+function oraUi(){const g=i=>document.getElementById(i);if(!g('osc'))return;g('osc').value=ORS.sc;g('orz').value=ORS.root;g('orz').disabled=ORS.sc==='lib';g('oocv').textContent=(ORS.oct>0?'+':'')+ORS.oct;g('osp').value=ORS.span;g('orev').setAttribute('aria-pressed',ORS.rev);g('opp').setAttribute('aria-pressed',ORS.pp);g('omid').setAttribute('aria-pressed',!g('omrow').hidden);g('omm').value=ORS.mm;OQ=ORS.sc!=='lib';g('oq').setAttribute('aria-pressed',OQ);
+ document.querySelectorAll('[data-ol]').forEach(b=>{const k=b.dataset.ol,nm={dn:'Oct −',up:'Oct +',ok:'Perilla de octava',rk:'Perilla de raíz'}[k],a=ORM[k];b.textContent=ORS.learn===k?nm+': toca el control…':nm+(a?': '+(a[0]==='C'?'CC ':'nota ')+a.split(':')[1]+' ✓':': aprender')});oraNote()}
+$('#omrow').hidden=ORS.mm==='off';
+$('#osc').onchange=e=>{ORS.sc=e.target.value;oraSave();oraUi();oraDraw()};
+$('#orz').onchange=e=>{ORS.root=+e.target.value;oraSave();oraUi()};
+$('#oocm').onclick=()=>{ORS.oct=Math.max(-4,ORS.oct-1);oraSave();oraUi();oraDraw()};
+$('#oocp').onclick=()=>{ORS.oct=Math.min(4,ORS.oct+1);oraSave();oraUi();oraDraw()};
+$('#osp').onchange=e=>{ORS.span=+e.target.value;oraSave();oraDraw()};
+$('#orev').onclick=()=>{ORS.rev=!ORS.rev;oraSave();oraUi()};
+$('#opp').onclick=()=>{ORS.pp=!ORS.pp;oraSave();oraUi()};
+$('#omid').onclick=()=>{const r=$('#omrow');r.hidden=!r.hidden;if(r.hidden){ORS.mm='off';ORS.learn=null}else if(ORS.mm==='off')ORS.mm='tr';ORS.held=[];oraSave();oraUi();oraDraw()};
+$('#omm').onchange=e=>{ORS.mm=e.target.value;ORS.held=[];oraSave();oraUi()};
+document.querySelectorAll('[data-ol]').forEach(b=>b.onclick=()=>{ORS.learn=ORS.learn===b.dataset.ol?null:b.dataset.ol;oraUi()});
+$('#olclr').onclick=()=>{for(const k in ORM)ORM[k]=null;ORS.learn=null;oraSave();oraUi()};
+function oraMidiIn(d){const s=d[0],c=d[1],v=d[2]|0,t=s&240,ch=s&15;if(t!==176&&t!==144&&t!==128)return;const key=(t===176?'C':'N')+ch+':'+c;
+ if(ORS.learn&&(t===176||(t===144&&v>0))){if(t===176&&v===0)return;ORM[ORS.learn]=key;ORS.learn=null;oraSave();oraUi();return}
+ let used=false;
+ for(const k in ORM){if(ORM[k]!==key)continue;used=true;
+  if(k==='ok'&&t===176)ORS.oct=Math.max(-3,Math.min(3,Math.round(v/127*6-3)));
+  else if(k==='rk'&&t===176)ORS.root=Math.min(11,Math.floor(v/128*12));
+  else if(k==='dn'||k==='up'){const hit=t===144?v>0:(t===176&&v>63&&(ORL[key]||0)<=63);if(hit)ORS.oct=Math.max(-4,Math.min(4,ORS.oct+(k==='up'?1:-1)))}
+  if(t===176)ORL[key]=v}
+ if(used){oraSave();oraUi();oraDraw();return}
+ if(ORS.mm==='off'||ch===9||t===176)return;
+ if(t===144&&v>0){ORS.tr=c-60;ORS.held=ORS.held.filter(x=>x!==c).concat(c).slice(-10);if(ORS.mm==='gate'&&!ORA)oraStart()}
+ else if(t===128||(t===144&&v===0)){ORS.held=ORS.held.filter(x=>x!==c);if(ORS.mm==='gate'&&!ORS.held.length&&ORA)oraStop();else if(ORS.held.length)ORS.tr=ORS.held[ORS.held.length-1]-60}
+ oraUi()}
+{const _mo=midiMsg;midiMsg=function(e){try{oraMidiIn(e.data)}catch(_){}return _mo.apply(this,arguments)}}
+oraUi();
 $('#oplay').onclick=()=>ORA?oraStop():oraStart();
 $('#oclr').onclick=()=>{OS[OST].fill(-1);oraDraw()};
-$('#oq').onclick=e=>{OQ=!OQ;e.target.setAttribute('aria-pressed',OQ)};
+$('#oq').onclick=e=>{OQ=!OQ;ORS.sc=OQ?(ORS.sc==='lib'?'cr':ORS.sc):'lib';oraSave();oraUi();oraDraw()};
 $('#odur').oninput=e=>e.target.nextElementSibling.textContent=e.target.value;
 document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{OST=+b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b));oraDraw()});
 $('#oopen').onclick=()=>{$('#sheet').hidden=true;$('#menu').setAttribute('aria-pressed',false);$('#ora').hidden=false;oraDraw()};
@@ -1182,7 +1241,7 @@ $('#mhide').onclick=()=>mpn.hidden=true;
 $('#mopen').onclick=()=>{$('#sheet').hidden=true;$('#menu').setAttribute('aria-pressed',false);$('#ora').hidden=true;mpn.hidden=false;if(!MAP.on)$('#mpon').click()};
 
 /* Sin conexión y actualizaciones */
-const APP_VERSION='Morf v24 · 2026-12-10';let OFFREADY=false;
+const APP_VERSION='Morf v25 · 2026-12-11';let OFFREADY=false;
 function offSet(t){$('#offst').textContent=t}
 function offTxt(){return 'Versión '+APP_VERSION+' · '+(navigator.onLine?'en línea':'sin conexión')+(OFFREADY?' · modo sin conexión listo ✔':'')}
 async function offInit(){
@@ -1225,10 +1284,15 @@ const pe=b=>document.getElementById(PN[b]);
 const ovl=(a,b)=>{const r=a.getBoundingClientRect(),s=b.getBoundingClientRect();return r.left<s.right-2&&r.right>s.left+2&&r.top<s.bottom-2&&r.bottom>s.top+2};
 const isFree=e=>e.classList.contains('free');
 function syncBtns(){Object.keys(PN).forEach(b=>$('#'+b).setAttribute('aria-pressed',!pe(b).hidden))}
-function closeOverlaps(b){const el=pe(b);if(isFree(el))return;Object.keys(PN).forEach(o=>{const e2=pe(o);if(o!==b&&!e2.hidden&&!isFree(e2)&&ovl(el,e2))e2.hidden=true})}
-function openPn(b,on){const el=pe(b);if(on===undefined)on=el.hidden;if(!on){el.hidden=true;syncBtns();return}
- if(GR.includes(b))GR.forEach(o=>{if(o!==b&&!isFree(pe(o)))pe(o).hidden=true});
- el.hidden=false;closeOverlaps(b);if(b==='b1'||b==='b6')fillPalSel();if(b==='b4')oraDraw();syncBtns()}
+const PERS=e=>e.id==='ora'||e.id==='map';
+function unrel(el){if(el.classList.contains('rel')){el.classList.remove('rel');el.style.left='';el.style.right=''}}
+function relocate(el){const r=el.getBoundingClientRect();el.classList.add('rel');el.style.left=Math.max(12,innerWidth-r.width-12)+'px';el.style.right='auto'}
+function closeOverlaps(b){const el=pe(b);if(isFree(el))return;Object.keys(PN).forEach(o=>{const e2=pe(o);if(o!==b&&!e2.hidden&&!isFree(e2)&&!PERS(e2)&&ovl(el,e2)){e2.hidden=true;unrel(e2)}})}
+function openPn(b,on){const el=pe(b);if(on===undefined)on=el.hidden;if(!on){el.hidden=true;unrel(el);syncBtns();return}
+ if(GR.includes(b))GR.forEach(o=>{const e2=pe(o);if(o!==b&&!isFree(e2)&&!PERS(e2)){e2.hidden=true;unrel(e2)}});
+ el.hidden=false;unrel(el);
+ if(!isFree(el)&&!el.classList.contains('big')&&Object.keys(PN).map(pe).some(e2=>e2!==el&&!e2.hidden&&(PERS(e2)||isFree(e2))&&ovl(el,e2)))relocate(el);
+ closeOverlaps(b);if(b==='b1'||b==='b6')fillPalSel();if(b==='b4')oraDraw();syncBtns()}
 Object.keys(PN).forEach(b=>$('#'+b).onclick=()=>openPn(b));
 document.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>openPn(x.dataset.x,false));
 [['ofull','b4'],['mfull','b2']].forEach(([id,b])=>$('#'+id).addEventListener('click',()=>{closeOverlaps(b);syncBtns()}));
@@ -1374,8 +1438,8 @@ let last=0,lastDraw=0;
 function frame(t){requestAnimationFrame(frame);draw(t)}
 let AONLY=false,VONLY=false,IDL=0,LOUD=0,SIL=false,AQD=0,BAT=(()=>{try{return localStorage.getItem('rzbat')!=='0'}catch(e){return true}})();
 function draw(t){if(AONLY||VONLY||(document.hidden&&!PIP))return;fxvSync();if(t-lastDraw<(P.eco||IDL?33:12))return;const dt=Math.min(50,t-last||16);last=t;lastDraw=t;readAudio(t);{const lv=(bands.b||0)+(bands.m||0)+(bands.h||0);if(lv>.03||GEN||MAP.on){LOUD=t;IDL=0}else if(t-LOUD>3000&&BAT&&!LOCK)IDL=1;SIL=t-LOUD>3000}
- CUR=EV;EV=[];render(t,dt);perf(t);mapEd();vu()}
-function size(){orient();const s=P.q*Math.min(devicePixelRatio||1,2);MC.width=Math.max(2,Math.round(MC.clientWidth*s));MC.height=Math.max(2,Math.round(MC.clientHeight*s))}
+ CUR=EV;EV=[];render(t,dt);if(!document.hidden)perf(t);mapEd();vu()}
+function size(){orient();if((document.hidden&&(PIP||PIPV))||MC.clientWidth<8||MC.clientHeight<8)return;const s=P.q*Math.min(devicePixelRatio||1,2);MC.width=Math.max(2,Math.round(MC.clientWidth*s));MC.height=Math.max(2,Math.round(MC.clientHeight*s))}
 new ResizeObserver(size).observe(MC);requestAnimationFrame(frame);setInterval(()=>{if(PIP&&document.hidden)draw(performance.now())},33);
 
 /* Controles */
@@ -1431,7 +1495,7 @@ const RZ=(()=>{const K='rzbridge';let S={on:false,name:'resonarium',token:'',ori
  const OKO=x=>typeof x==='string'&&/^(https:\/\/[^\/\s*]+|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(x);S.origins=(Array.isArray(S.origins)?S.origins:[]).filter(OKO);let RLT=0,RLN=0;
  try{if(new URLSearchParams(location.search).get('bridge')==='1')S.on=true}catch(e){}
  const save=()=>{try{localStorage.setItem(K,JSON.stringify({on:S.on,name:S.name,token:S.token,origins:S.origins}))}catch(e){}};let bc=null;
- const manifest={rz:1,app:'morf',version:24,events:['hello','state','note','level'],commands:['ping','getState','setScene','toggleScene','setPalette','note','setFreq','setExt']};
+ const manifest={rz:1,app:'morf',version:25,events:['hello','state','note','level'],commands:['ping','getState','setScene','toggleScene','setPalette','note','setFreq','setExt']};
  const ext={get:k=>{try{return JSON.parse(localStorage.getItem('rzext.'+k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem('rzext.'+k,JSON.stringify(v))}catch(e){}}};
  function emit(m){if(!S.on)return;m.rz=1;m.app=manifest.app;try{bc&&bc.postMessage(m)}catch(e){}
   const to=S.origins.length?S.origins:[location.origin];[window.parent,window.opener].forEach(w=>{if(w&&w!==window)to.forEach(o=>{try{w.postMessage(m,o)}catch(e){}})})}
@@ -1500,20 +1564,20 @@ function msMeta(f){try{navigator.mediaSession.metadata=new MediaMetadata({title:
  const K='rzor';let LIB=[];try{LIB=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
  const sv=()=>{try{localStorage.setItem(K,JSON.stringify(LIB))}catch(e){msg('No hay espacio para guardar más dibujos.')}};
  const fill=()=>{const s=$('#osel');s.innerHTML='';const o=document.createElement('option');o.value='';o.textContent=LIB.length?'Dibujos guardados':'Sin dibujos guardados';s.append(o);LIB.forEach((d,i)=>{const x=document.createElement('option');x.value=i;x.textContent=d.n;s.append(x)})};
- const snap=()=>({d:OS.map(a=>Array.from(a,x=>x<0?-1:+x.toFixed(3))),dur:+$('#odur').value,q:OQ});
+ const snap=()=>({d:OS.map(a=>Array.from(a,x=>x<0?-1:+x.toFixed(3))),dur:+$('#odur').value,q:OQ,o:{sc:ORS.sc,root:ORS.root,oct:ORS.oct,span:ORS.span,rev:ORS.rev,pp:ORS.pp}});
  const fname=()=>(($('#oname').value||'').trim()||'oramics').replace(/[^\w\- áéíóúñÁÉÍÓÚÑ]/g,'_');
  const dl=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
  $('#osv').onclick=e=>{const r=$('#osrow');r.hidden=!r.hidden;e.target.setAttribute('aria-pressed',!r.hidden);oraDraw()};
  $('#osave').onclick=()=>{const n=($('#oname').value||'').trim()||('Dibujo '+(LIB.length+1)),i=LIB.findIndex(x=>x.n===n),o=Object.assign({n},snap());if(i>=0)LIB[i]=o;else LIB.push(o);sv();fill();$('#osel').value=i>=0?i:LIB.length-1;msg('Guardado: '+n)};
- $('#oload').onclick=()=>{const i=$('#osel').value;if(i==='')return;const d=LIB[+i];if(!d)return;d.d.forEach((a,k)=>OS[k].set(a));$('#odur').value=d.dur;$('#odur').nextElementSibling.textContent=d.dur;OQ=!!d.q;$('#oq').setAttribute('aria-pressed',OQ);$('#oname').value=d.n;osave();oraDraw();msg('Abierto: '+d.n)};
+ $('#oload').onclick=()=>{const i=$('#osel').value;if(i==='')return;const d=LIB[+i];if(!d)return;d.d.forEach((a,k)=>OS[k].set(a));$('#odur').value=d.dur;$('#odur').nextElementSibling.textContent=d.dur;OQ=!!d.q;if(d.o){ORS.sc=(d.o.sc==='lib'||SCL[d.o.sc])?d.o.sc:'lib';ORS.root=Math.min(11,Math.max(0,d.o.root|0));ORS.oct=Math.min(4,Math.max(-4,d.o.oct|0));ORS.span=Math.min(7,Math.max(2,d.o.span|0||5));ORS.rev=!!d.o.rev;ORS.pp=!!d.o.pp}else ORS.sc=OQ?'cr':'lib';OQ=ORS.sc!=='lib';$('#oq').setAttribute('aria-pressed',OQ);oraUi();$('#oname').value=d.n;osave();oraDraw();msg('Abierto: '+d.n)};
  $('#odelz').onclick=()=>{const i=$('#osel').value;if(i==='')return;const n=LIB[+i].n;LIB.splice(+i,1);sv();fill();msg('Borrado: '+n)};
  const wav=buf=>{const n=buf.length,sr=buf.sampleRate,d=buf.getChannelData(0),v=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
   w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
   for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}return new Blob([v],{type:'audio/wav'})};
  const renderOra=()=>{const dur=+$('#odur').value,sr=44100,oa=new OfflineAudioContext(1,Math.ceil(sr*dur),sr),o=oa.createOscillator(),fl=oa.createBiquadFilter(),g=oa.createGain(),lf=oa.createOscillator(),lg=oa.createGain();
   o.type='sawtooth';fl.type='lowpass';lf.frequency.value=5.5;lf.connect(lg);lg.connect(o.frequency);o.connect(fl);fl.connect(g);g.connect(oa.destination);g.gain.value=0;lg.gain.value=0;
-  for(let c=0;c<256;c++){const t=c/256*dur,tn=OS[0][c],vo=OS[1][c],tm=OS[2][c],vb=OS[3][c];
-   if(tn>=0){let n=tn*60;if(OQ)n=Math.round(n);const f=55*Math.pow(2,n/12);o.frequency.setTargetAtTime(f,t,.01);g.gain.setTargetAtTime((vo<0?.6:vo)*.18,t,.02);lg.gain.setTargetAtTime((vb<0?0:vb)*f*.05,t,.02)}
+  for(let i=0,N=ORS.pp?512:256;i<N;i++){const t=i/N*dur,c=Math.min(255,Math.floor(oraPos(i/N)*256)),tn=OS[0][c],vo=OS[1][c],tm=OS[2][c],vb=OS[3][c];
+   if(tn>=0){const f=oraHz(tn);o.frequency.setTargetAtTime(f,t,.01);g.gain.setTargetAtTime((vo<0?.6:vo)*.18,t,.02);lg.gain.setTargetAtTime((vb<0?0:vb)*f*.05,t,.02)}
    else{g.gain.setTargetAtTime(0,t,.03);lg.gain.setTargetAtTime(0,t,.02)}
    fl.frequency.setTargetAtTime(300*Math.pow(2,(tm<0?.6:tm)*5),t,.02)}
   o.start();lf.start();return oa.startRendering()};
@@ -1633,7 +1697,7 @@ const MORF=(()=>{
   cv0.onclick=()=>{clearTimeout(tm);paso()};cv0.hidden=false;paso()}
  arranque();
  /* copia de seguridad */
- const FIJAS=new Set(['morf.lic','morf.rd','vui','vg','vlib','vcfg','vdev','vfn','vm','vmm','vmn','vn','vo','vp','vb','morf.safe']);
+ const FIJAS=new Set(['vors','vorm','morf.lic','morf.rd','vui','vg','vlib','vcfg','vdev','vfn','vm','vmm','vmn','vn','vo','vp','vb','morf.safe']);
  const OK=k=>typeof k==='string'&&(FIJAS.has(k)||/^rz(bl|bat|def|or|vm|cal|mini)$/.test(k)||/^rzext\.[A-Za-z0-9_.-]{1,40}$/.test(k));
  const dlb=(blob,name)=>{const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
  const stamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())};
@@ -1763,7 +1827,20 @@ const MORF=(()=>{
  const vfc=d=>{if(VM.ov===false){VM.ov=true;vmSave();applyView()}cycleFx(d)};
  $('#vfxp').onclick=()=>vfc(-1);$('#vfxn').onclick=()=>vfc(1);
  pv.addEventListener('enterpictureinpicture',()=>{try{navigator.mediaSession.metadata=new MediaMetadata({title:'Efecto: '+(NAMES[SEL]||''),artist:'Morf',album:'Ventana flotante'});navigator.mediaSession.playbackState='playing'}catch(e){}});
- return{SAFE,showAck,datos,acceso:()=>estadoLic().acceso,licencia:getLic,verificar:verCodigo,wake:()=>!!WL}})();
+
+ /* ===== v25: salir del video, superficie activa del mapeo ===== */
+ $('#vfxb').onclick=()=>{VM.big='fx';vmSave();applyView()};
+ $('#vfxs').onclick=()=>{if(!MAP.s.length)return;MAP.cur=((MAP.cur|0)+1)%MAP.s.length;const s0=MAP.s[MAP.cur];SEL=s0.src;try{ui()}catch(_){}$('#vfxs').textContent=s0.n};
+ setInterval(()=>{const e=$('#vfxs');if(!e)return;const on=!!MAP.on&&MAP.s.length>1;e.hidden=!on;if(on){MAP.cur=Math.min(Math.max(0,MAP.cur|0),MAP.s.length-1);e.textContent=MAP.s[MAP.cur].n}},500);
+ $('#mslist').addEventListener('pointerdown',e=>{const r=e.target.closest('[data-si]');if(r){MAP.cur=+r.dataset.si;const s0=MAP.s[MAP.cur];if(s0&&SEL!==s0.src){SEL=s0.src;try{ui()}catch(_){}}}},true);
+
+ /* ===== v25: segundo plano con la ventana flotante ===== */
+ let BGW=null;
+ const bgOn=()=>{if(BGW||!window.Worker)return;try{const u=URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},25)'],{type:'text/javascript'}));BGW=new Worker(u);URL.revokeObjectURL(u);BGW.onmessage=()=>{if(!document.hidden)return;if(PIP)draw(performance.now());if(ORA)oraTick()}}catch(e){BGW=null}};
+ const bgOff=()=>{if(BGW){try{BGW.terminate()}catch(e){}BGW=null}};
+ const bgRev=()=>{if(document.hidden&&(PIP||ORA))bgOn();else bgOff()};
+ document.addEventListener('visibilitychange',bgRev);setInterval(bgRev,1000);
+ return{SAFE,showAck,datos,acceso:()=>estadoLic().acceso,licencia:getLic,verificar:verCodigo,wake:()=>!!WL,bg:()=>!!BGW}})();
 </script>
 </body>
 </html>
